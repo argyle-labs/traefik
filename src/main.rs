@@ -11,5 +11,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("traefik")
         .version(env!("CARGO_PKG_VERSION"))
         .service(TraefikBackend::new("traefik"))
-        .serve()
+        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
 }
