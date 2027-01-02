@@ -1,6 +1,6 @@
 [package]
 name = "traefik"
-version = "0.0.0"
+version = "0.0.6"
 license = "LicenseRef-PolyForm-Strict-1.0.0"
 edition = "2021"
 description = "Traefik reverse proxy / ingress — orca service-backend"
@@ -17,16 +17,8 @@ crate-type = ["rlib"]
 name = "traefik"
 path = "src/main.rs"
 
-# traefik is a BACKEND-ONLY orca plugin: zero #[orca_tool]s. It registers a
-# ServiceBackend over the orca socket and reaches the whole orca system
-# through plugin-toolkit alone.
 [dependencies]
 plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
-
-[dev-dependencies]
-plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
-tokio    = { version = "1", features = ["macros", "rt-multi-thread"] }
-tempfile = "3"
 
 [lints.clippy]
 let_underscore_must_use = "deny"
